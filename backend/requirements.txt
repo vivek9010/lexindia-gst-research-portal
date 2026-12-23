@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pymupdf
+pytest
+httpx
+groq
+python-dotenv
+                      
