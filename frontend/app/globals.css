@@ -240,3 +240,48 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
   .source-link{font-size:9pt}.brief-footer{font-size:8pt;margin-top:3mm}.provision details{display:none}
 }
 .legal-reader{max-width:82ch;line-height:1.8;font-size:1rem;color:#24394b}.legal-reader p{margin:0 0 1rem;white-space:pre-line}.case-analysis .brief-detail{width:100%;max-width:none}.case-analysis .brief-detail p{line-height:1.65}
+
+.book-library{margin-top:34px;border-top:2px solid #c5a458;padding-top:22px}
+.book-library h2{font:700 28px/1.2 Georgia,serif;color:#17354f;margin:6px 0}
+.library-sub{color:#617184;font-size:13px;line-height:1.5}
+.library-search{margin:14px 0}
+.library-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.chip{border:1px solid #d8d1c4;background:#faf8f2;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:650;color:#42566b;cursor:pointer}
+.chip:hover{border-color:#baa25f}.chip.active{background:#173c60;color:#fff}.chip.section{color:#785b22}.chip.section.active{background:#97722a;color:#fff}
+.library-message{background:#e5f2ea;color:#28664c;border-radius:7px;padding:10px 12px;font-size:13px}
+.library-results{display:grid;gap:10px}
+.library-entry{border:1px solid #ded8cc;background:#faf9f5;border-radius:10px;padding:14px 16px}
+.entry-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#617184}
+.entry-head strong{color:#17354f}.page-ref{margin-left:auto;background:#eee3c6;color:#785b22;font-weight:750;border-radius:5px;padding:3px 8px}
+.entry-headline{font-size:15px;line-height:1.45;color:#203b54;margin:8px 0}
+.entry-snippet{font-size:13px;line-height:1.55;color:#435365}
+.entry-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:650;background:#e9eef2;color:#36546d;border-radius:4px;padding:3px 7px}
+.tag.section{background:#eee3c6;color:#785b22}.tag.court{background:#e5f2ea;color:#28664c}
+.library-pages-title{font:700 18px Georgia,serif;color:#17354f;margin:14px 0 0}
+.library-upload{margin-top:24px;border:1px dashed #baa25f;border-radius:10px;padding:16px;background:#fbfaf6}
+.library-upload h3{display:flex;gap:8px;align-items:center;color:#17354f;margin:0 0 6px}
+.library-upload p{font-size:12px;color:#617184;line-height:1.55}
+.upload-fields{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.upload-fields input{border:1px solid #d8d1c4;border-radius:7px;padding:10px;font-size:13px;flex:1;min-width:150px}
+.upload-button{background:#173c60;color:#fff;border-radius:7px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer}
+
+.facet-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.facet-row>span{font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#97722a;min-width:44px}
+.highlights-list{display:grid;gap:10px;margin-top:14px}
+.highlight-entry{border:1px solid #ded8cc;background:#faf9f5;border-radius:10px;padding:14px 16px}
+.highlight-line{display:flex;gap:9px;align-items:baseline}
+.highlight-check{color:#28664c;font-weight:700}
+.highlight-headline{font-size:15px;line-height:1.45;color:#17354f;font-weight:650;margin:0}
+.highlight-dots{flex:1;border-bottom:2px dotted #cbbd97;min-width:24px;transform:translateY(-3px)}
+.highlight-ref{font-size:12px;font-weight:750;color:#785b22;white-space:nowrap}
+.highlight-title{font-size:12px;color:#617184;margin:6px 0 4px 26px}
+.highlight-entry .entry-snippet,.highlight-entry .entry-tags,.highlight-actions{margin-left:26px}
+.highlight-actions{display:flex;gap:14px;margin-top:8px}
+.highlight-actions a,.highlight-actions button{font-size:12px;font-weight:700;color:#23577b;display:inline-flex;gap:3px;align-items:center;background:none;border:0;cursor:pointer;padding:0}
+.highlight-actions a:hover,.highlight-actions button:hover{text-decoration:underline}
+
+.reader{margin-top:20px;border:1px solid #ded8cc;border-top:3px solid #c5a458;background:#fffdf7;border-radius:10px;padding:20px}
+.reader h3{font:700 22px/1.3 Georgia,serif;color:#17354f;margin:6px 0}
+.reader-section{margin-top:16px}.reader-section h4{color:#97722a;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.reader-section p{font-size:14px;line-height:1.65;color:#24394b}
