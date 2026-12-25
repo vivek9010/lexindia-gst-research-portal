@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, FileText, Landmark, Printer, Scale, Search, Sparkles } from "lucide-react";
 import { api, post } from "../lib/api";
+import Highlights from "./Highlights";
 
 type Source = {
   id?:string; title:string; court?:string; date?:string; citations?:string[]; disposal?:string;
@@ -159,6 +160,7 @@ export default function ResearchDesk() {
           <article><Scale size={23}/><h2>Judgment analysis</h2><p>Facts, questions, parties’ arguments, findings and the decision.</p></article>
           <article><BookOpen size={23}/><h2>Related material</h2><p>Cited decisions, recent coverage and official places to check updates.</p></article>
         </div>
+        <Highlights/>
         {recent.length>0 && <div className="recent-searches"><div className="desk-section-label">RECENT SEARCHES</div>{recent.map(x=><button key={x} onClick={()=>void search(x)}>{x} <ArrowRight size={14}/></button>)}</div>}
       </section>}
       {result && <article className="brief-sheet">
