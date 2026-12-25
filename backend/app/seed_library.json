@@ -1,0 +1,82 @@
+{
+  "books": [
+    {
+      "title": "GST Law Times",
+      "subtitle": "A Weekly on Goods & Services Tax",
+      "volume": "Vol. 115 : Part 1",
+      "issue_date": "2026-12-03",
+      "publisher": "Centax Law Publication",
+      "total_pages": 156,
+      "entries": [
+        {
+          "headline": "GST Roundup during the week",
+          "page_ref": "J3-J5"
+        },
+        {
+          "headline": "Expansive Power to summon under Section 70 — Failed accountability",
+          "page_ref": "J6"
+        },
+        {
+          "headline": "Inspection in GST (Section 67)",
+          "page_ref": "J11"
+        },
+        {
+          "headline": "CBIC proposals to shield genuine buyers from ITC loss",
+          "page_ref": "J16"
+        },
+        {
+          "headline": "E-Invoicing — RCM Domestic Supplies/Service Import from Jan, 27",
+          "page_ref": "C3"
+        },
+        {
+          "headline": "E-Way Bill System — Metro Rail as Additional Mode of Transport",
+          "page_ref": "C4"
+        },
+        {
+          "headline": "GSTAT-Portal Difficulties while filing appeal — No additional fee needs to pay",
+          "page_ref": "C5"
+        },
+        {
+          "headline": "Voluntary deposit after quantification during search; no refund as tax payable; SLP not pressed, appeal liberty given — S.C.",
+          "page_ref": "3"
+        },
+        {
+          "headline": "SEZ unit eligible to claim refund of unutilised ITC under Sec. 54, read with Rule 89; not limited to suppliers — Mad. H.C.",
+          "page_ref": "5"
+        },
+        {
+          "headline": "SEZ unit exporting IT services with IGST entitled to zero-rated refund; supplier proviso inapplicable — Mad. H.C.",
+          "page_ref": "7"
+        },
+        {
+          "headline": "DRC-13 notices on private company for deceased proprietor's GST dues quashed; fresh decision ordered — Kar. H.C.",
+          "page_ref": "15"
+        },
+        {
+          "headline": "Section 67(4) power ceases after search ends; keeping premises sealed four months illegal — Gau. H.C.",
+          "page_ref": "18"
+        },
+        {
+          "headline": "Cess lawfully charged with taxable supply must be included in value under valuation provisions — Tri. - GST - Ghaziabad",
+          "page_ref": "28"
+        },
+        {
+          "headline": "Missing e-invoice with invoice, E-Way Bill and LR showed no evasion intent; Section 129 penalty set aside — Tri. - GST - Lucknow",
+          "page_ref": "41"
+        },
+        {
+          "headline": "E-way bill expiry near destination alone cannot justify Section 129 penalty without intent to evade — Tri. - GST - Lucknow",
+          "page_ref": "51"
+        },
+        {
+          "headline": "Pre-GST purchase and credit data valid benchmark for Section 171 additional ITC benefit — Tri. - GST - Delhi",
+          "page_ref": "59"
+        },
+        {
+          "headline": "Provisional ITC reversal in GSTR-3B isn't tax discharge; refund can't be withheld for pending probe — Tri. - GST - Lucknow",
+          "page_ref": "79"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,8 @@ from .models import Research, Saved
 from .services import DOCUMENTS, analyse_description, external_available, groq_stream, search
 from .live_research import research as live_research, news_search
 from .live_research import fetch_source_text
+from .library import ingest_pdf, library_stats, search_library, seed_library
+from .highlights import document_reader, highlights as internet_highlights, weekly_issue
 import json
 import re
 import httpx
@@ -19,6 +21,8 @@ from html import unescape
 @asynccontextmanager
 async def lifespan(app):
     Base.metadata.create_all(engine)
+    with Session() as session:
+        seed_library(session)
     yield
 
 app = FastAPI(title="LexIndia Demo", lifespan=lifespan)
@@ -239,3 +243,46 @@ async def extract(request: Request):
         raise HTTPException(400, "Could not read PDF")
     return {"text":text[:12000],"note":"Extracted text only. The original file is not retained."}
 
+
+
+# --- My Books library (script-first, no LLM needed) ---
+@app.get("/api/library/stats")
+def library_overview(session: DB):
+    return library_stats(session)
+
+@app.get("/api/library/search")
+def library_search(session: DB, q: str = "", section: str = "", court: str = "", topic: str = ""):
+    return search_library(session, q.strip(), section=section, court=court, topic=topic)
+
+@app.post("/api/library/books/upload", status_code=201)
+async def library_upload(request: Request, session: DB, title: str = "", volume: str = "",
+                         issue_date: str = "", publisher: str = ""):
+    content = await request.body()
+    if len(content) > 25_000_000:
+        raise HTTPException(413, "PDF must be under 25 MB")
+    if not content.startswith(b"%PDF"):
+        raise HTTPException(400, "Upload a PDF file")
+    try:
+        return ingest_pdf(session, content, title=title, volume=volume,
+                          issue_date=issue_date, publisher=publisher)
+    except Exception:
+        raise HTTPException(400, "Could not read this PDF")
+
+
+@app.get("/api/highlights")
+def highlights_endpoint(q: str = "GST", kind: str = "", court: str = "", year: str = "",
+                        topic: str = "", section: str = "", sort: str = "relevance"):
+    return internet_highlights(q, kind=kind, court=court, year=year,
+                               topic=topic, section=section, sort=sort)
+
+
+@app.get("/api/highlights/document")
+def highlights_document(doc_id: str = "", url: str = ""):
+    if not doc_id and not url:
+        raise HTTPException(400, "doc_id or url required")
+    return document_reader(doc_id=doc_id, url=url)
+
+
+@app.get("/api/highlights/weekly")
+def highlights_weekly():
+    return weekly_issue()
