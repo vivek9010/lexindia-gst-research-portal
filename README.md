@@ -40,3 +40,18 @@ Set-Location backend
 Set-Location ..\frontend
 npm.cmd run build
 ```
+
+## My Books library (script-first, no LLM)
+
+Search your own books/journals (e.g. GST Law Times) without opening them:
+keyword, section, court and topic search over auto-tagged highlights and full
+page text. Tagging and ranking are plain scripts - no API key needed.
+
+- Seed: `backend/app/seed_library.json` (GST Law Times Vol. 115 Part 1 highlights).
+- Add books in bulk: `cd backend && python ingest_book.py "path/to/*.pdf" --title "GST Law Times"`
+- Or upload one PDF from the portal's "Add a book" section.
+- API: `GET /api/library/stats`, `GET /api/library/search?q=&section=&court=&topic=`,
+  `POST /api/library/books/upload?title=&volume=` (raw PDF body).
+- Scanned image-only PDFs need OCR first. On Vercel free the SQLite copy is
+  ephemeral, so the permanent library lives in the seed/ingest flow; move to a
+  free Postgres (Neon/Supabase) + object storage for permanent uploads.
