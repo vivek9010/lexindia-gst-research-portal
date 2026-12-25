@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { api } from "../lib/api";
 
 type Entry = {
@@ -14,11 +14,9 @@ type Data = {
   sources: string[]; note: string;
 };
 
-const examples = ["GST e-way bill penalty", "ITC refund SEZ", "Section 67 inspection", "GST input tax credit", "GSTAT appeal",
-  '\"e-way bill\" penalty NOT detention', "ITC refund OR SEZ refund", "section:129 penalty", "court:Gujarat ITC", "year:2025 GST appeal"];
 
-export default function Highlights() {
-  const [query, setQuery] = useState("GST");
+export default function Highlights({ query: outerQuery = "", onResearch, fixedKind = "" }: { query?: string; onResearch?: (q: string) => void; fixedKind?: string }) {
+  const query = outerQuery.trim() || "GST";
   const [data, setData] = useState<Data | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -40,7 +38,8 @@ export default function Highlights() {
     finally { setBusy(false); }
   }, [kind, court, year, topic, sort]);
 
-  useEffect(() => { void run("GST", { kind: "", court: "", year: "", topic: "", sort: "date" }); }, []); // eslint-disable-line
+  useEffect(() => { setKind(""); setCourt(""); setYear(""); setTopic(""); setWeekly(null); setReader(null);
+    void run(query, { kind: fixedKind, court: "", year: "", topic: "", sort: outerQuery ? "relevance" : "date" }); }, [query]); // eslint-disable-line
 
   function filter(patch: Partial<{ kind: string; court: string; year: string; topic: string; sort: string }>) {
     const next = { kind, court, year, topic, sort, ...patch };
@@ -77,21 +76,14 @@ export default function Highlights() {
     <section className="book-library highlights">
       <div className="desk-section-label"><BookOpen size={15} /> HIGHLIGHTS · WHOLE INTERNET, BOOK STYLE</div>
       <h2>GST Highlights</h2>
-      <p className="library-sub"><strong>Latest highlights</strong> load first, like Kanoon recent judgments. Search to narrow down.</p>
+      {outerQuery ? <p className="library-sub">Book-style highlights for your search above — same search, no extra bar.</p> : <p className="library-sub"><strong>Latest highlights</strong> load first, like Kanoon recent judgments. Use the main search above to narrow down.</p>}
       <p className="library-sub">Advanced: <code>"exact phrase"</code> · <code>AND OR NOT</code> · <code>title: cite: court: section: topic: year: kind:</code></p>
       <p className="library-sub">
         Search judgments, laws, circulars, official updates and papers across the internet —
         presented like a law journal&apos;s Highlights page. Kanoon-style filters, no AI needed.
       </p>
-      <form className="desk-search-form library-search" onSubmit={e => { e.preventDefault(); void run(query); }}>
-        <Search size={20} />
-        <input value={query} onChange={e => setQuery(e.target.value)} maxLength={200}
-          placeholder='Search — "exact phrase", AND / OR / NOT, section:129, court:Gujarat, year:2025, cite:2021' aria-label="Search GST highlights" />
-        <button disabled={busy} type="submit">{busy ? "Searching…" : "Search"}</button>
-      </form>
       <div className="library-chips">
         <button className="chip active" onClick={() => void openWeekly()}>📰 Weekly Highlights Issue</button>
-        {examples.map(x => <button key={x} className="chip" onClick={() => { setQuery(x); void run(x); }}>{x}</button>)}
         <button className={sort === "date" ? "chip active" : "chip"}
           onClick={() => filter({ sort: sort === "date" ? "relevance" : "date" })}>
           {sort === "date" ? "Sorted: latest first" : "Sort: latest first"}</button>
@@ -116,7 +108,7 @@ export default function Highlights() {
       {busy && <p className="library-sub">Searching Kanoon, GST Council, PIB, news and papers…</p>}
       {data && !busy && <>
         <p className="library-sub">{data.shown} of {data.total} highlights for “{data.query}” · Sources: {data.sources.join(" · ")}</p>
-        {facetRow("Type", data.facets.kinds, kind, v => filter({ kind: v }))}
+        {!fixedKind && facetRow("Type", data.facets.kinds, kind, v => filter({ kind: v }))}
         {facetRow("Court", data.facets.courts, court, v => filter({ court: v }))}
         {facetRow("Year", data.facets.years, year, v => filter({ year: v }))}
         {facetRow("Topic", data.facets.topics, topic, v => filter({ topic: v }))}
@@ -140,7 +132,7 @@ export default function Highlights() {
               <div className="highlight-actions">
                 <button onClick={() => void openReader(e)}>Read in portal</button>
                 {e.url && <a href={e.url} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={13} /></a>}
-                <button onClick={() => { setQuery(e.title); void run(e.title); }}>Cited / related search</button>
+                <button onClick={() => onResearch ? onResearch(e.title) : void run(e.title)}>Cited / related search</button>
               </div>
             </article>
           ))}
